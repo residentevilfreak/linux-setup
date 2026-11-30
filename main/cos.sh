@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 exec < /dev/tty
@@ -23,7 +24,14 @@ cachyos-gaming-applications
 sudo pacman -Syu --needed "${PACMAN_PKGS[@]}"
 
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install -y flathub com.obsproject.Studio com.spotify.Client org.kde.marknote com.github.tchx84.Flatseal io.github.amit9838.mousam
+
+flatpak install -y flathub \
+com.obsproject.Studio \
+com.obsproject.Studio.Plugin.PipeWireAudioCapture \
+com.spotify.Client \
+org.kde.marknote \
+com.github.tchx84.Flatseal \
+io.github.amit9838.mousam
 
 shelly install aur music-presence-bin --needed --no-confirm
 
