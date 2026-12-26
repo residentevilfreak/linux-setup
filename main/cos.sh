@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 exec < /dev/tty
@@ -27,10 +28,17 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
 flatpak install -y flathub \
 com.obsproject.Studio \
 com.obsproject.Studio.Plugin.PipeWireAudioCapture \
+com.obsproject.Studio.Plugin.AitumMultistream \
 com.spotify.Client \
 org.kde.marknote \
 com.github.tchx84.Flatseal \
 io.github.amit9838.mousam
+
+flatpak override --user \
+--nosocket=wayland \
+--socket=x11 \
+--env=QT_QPA_PLATFORM=xcb \
+com.obsproject.Studio
 
 shelly install aur music-presence-bin --needed --no-confirm
 
